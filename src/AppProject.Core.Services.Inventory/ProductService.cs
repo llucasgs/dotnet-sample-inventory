@@ -85,6 +85,13 @@ public class ProductService(
             throw new AppException(ExceptionCode.EntityNotFound);
         }
 
+        if (await databaseRepository.HasAnyAsync<TbStockMovement>(
+            query => query.Where(x => x.ProductId == tbProduct.Id),
+            cancellationToken))
+        {
+            throw new AppException(ExceptionCode.Inventory_Product_ContainsStockMovements);
+        }
+
         await databaseRepository.DeleteAndSaveAsync(tbProduct, cancellationToken);
 
         return new EmptyResponse();
