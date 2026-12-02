@@ -20,4 +20,6 @@ public class TbProduct : BaseEntity
 
     [Precision(18, 2)]
     public decimal MinimumStockQuantity { get; set; }
+
+    public ICollection<TbStockMovement> StockMovements { get; set; } = new List<TbStockMovement>();
 }
