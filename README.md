@@ -1,7 +1,7 @@
 # 🚀 AppProject – .NET Enterprise Template
 
 <p align="center">
-  <img src="https://img.shields.io/badge/.NET-9.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" />
+  <img src="https://img.shields.io/badge/.NET-10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" />
   <img src="https://img.shields.io/badge/C%23-Language-239120?style=for-the-badge&logo=csharp&logoColor=white" />
   <img src="https://img.shields.io/badge/ASP.NET_Core-API-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" />
   <img src="https://img.shields.io/badge/Blazor-Frontend-512BD4?style=for-the-badge&logo=blazor&logoColor=white" />
@@ -130,9 +130,8 @@ Resposta
 
 <p>
   <img src="https://img.shields.io/badge/SendGrid-00B3E3?style=flat-square&logo=sendgrid&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Twilio-F22F46?style=flat-square&logo=twilio&logoColor=white"/>
   <img src="https://img.shields.io/badge/Hangfire-FF6C37?style=flat-square"/>
-  <img src="https://img.shields.io/badge/GitHub_Models-181717?style=flat-square&logo=github&logoColor=white"/>
+  <img src="https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white"/>
 </p>
 
 ## 🧪 Testes Automatizados
@@ -155,11 +154,59 @@ Resposta
 - Internacionalização
 - Alta testabilidade
 
+## 📦 Módulo de Estoque (Inventory)
+
+Sistema de exemplo construído a partir do template:
+
+- Cadastro de **produtos** (nome, código e estoque mínimo)
+- Registro de **movimentações de estoque** (entradas e saídas) com validação de saldo
+- Bloqueio de exclusão de produtos que já possuem movimentações
+- **Job diário (Hangfire)** que analisa os itens com estoque abaixo do mínimo
+- Telas de listagem e cadastro em Blazor + Radzen, com carregamento *lazy* do módulo
+
+Também acompanha o CRUD de **países, estados, cidades e bairros** do módulo `General`.
+
+## 🌐 Idiomas
+
+A API e o frontend suportam **15 idiomas** (padrão `pt-BR`):
+
+`pt-BR` · `en-US` · `es-ES` · `fr-FR` · `de-DE` · `it-IT` · `ru-RU` · `zh-CN` · `ja-JP` · `ko-KR` · `hi-IN` · `bn-BD` · `id-ID` · `ar-SA` · `he-IL`
+
+## ⚙️ Como executar
+
+### Pré-requisitos
+
+- .NET SDK 10
+- SQL Server (Express serve)
+- Conta no Auth0 (autenticação), SendGrid (emails) e um endpoint compatível com a API da OpenAI (IA)
+
+### Configuração
+
+Os arquivos de configuração usam marcadores `<<SET_...>>`. Substitua-os pelos seus valores (de preferência em `appsettings.Development.json`, que está no `.gitignore`):
+
+- `src/AppProject.Core.API/appsettings.json`: `ConnectionStrings`, `Auth0`, `SystemAdminUser`, `Cors`, `AllowedHosts`, `SendEmail` e `AI`
+- `src/AppProject.Web/wwwroot/appsettings.json`: `Auth0` e `Api:BaseUrl`
+
+### Rodando
+
+```bash
+cd src
+dotnet build AppProject.slnx
+dotnet run --project AppProject.Core.API   # API (aplica os migrations ao iniciar)
+dotnet run --project AppProject.Web        # Frontend Blazor WebAssembly
+dotnet test AppProject.Core.Tests.General  # Testes automatizados
+```
+
+Em ambiente de desenvolvimento o Swagger fica em `/swagger` e o painel do Hangfire em `/hangfire`.
+
 ## 🚧 Status
 
-🟡 Em desenvolvimento  
-✔ Estrutura base concluída  
-🔄 Implementação de módulos em andamento
+✅ Template concluído
+✅ Módulo de estoque concluído
+
+## 🙏 Créditos
+
+Projeto desenvolvido durante o curso **Arquitetura .NET: Crie Sistemas com Backend e Frontend em C#** (Udemy), com base no repositório do instrutor: [Develop4Us-Company/dotnet-sample-inventory](https://github.com/Develop4Us-Company/dotnet-sample-inventory), licenciado sob Apache 2.0. Diferencial desta versão: suporte a 15 idiomas.
 
 ---
 
@@ -285,9 +332,8 @@ Response
 
 <p>
   <img src="https://img.shields.io/badge/SendGrid-00B3E3?style=flat-square&logo=sendgrid&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Twilio-F22F46?style=flat-square&logo=twilio&logoColor=white"/>
   <img src="https://img.shields.io/badge/Hangfire-FF6C37?style=flat-square"/>
-  <img src="https://img.shields.io/badge/GitHub_Models-181717?style=flat-square&logo=github&logoColor=white"/>
+  <img src="https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white"/>
 </p>
 
 ## 🧪 Testing Stack
@@ -312,11 +358,59 @@ Response
 
 ---
 
+## 📦 Inventory Module
+
+Sample system built on top of the template:
+
+- **Products** registration (name, code and minimum stock)
+- **Stock movements** (inbound and outbound) with balance validation
+- Products that already have movements cannot be deleted
+- **Daily Hangfire job** that checks items below the minimum stock
+- Blazor + Radzen list and form pages, with *lazy loaded* module assemblies
+
+It also ships the **countries, states, cities and neighborhoods** CRUD from the `General` module.
+
+## 🌐 Languages
+
+Both the API and the frontend support **15 languages** (default `pt-BR`):
+
+`pt-BR` · `en-US` · `es-ES` · `fr-FR` · `de-DE` · `it-IT` · `ru-RU` · `zh-CN` · `ja-JP` · `ko-KR` · `hi-IN` · `bn-BD` · `id-ID` · `ar-SA` · `he-IL`
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+- .NET 10 SDK
+- SQL Server (Express is fine)
+- Auth0 (authentication), SendGrid (emails) and an OpenAI-compatible endpoint (AI)
+
+### Configuration
+
+Configuration files use `<<SET_...>>` placeholders. Replace them with your own values (preferably in `appsettings.Development.json`, which is git-ignored):
+
+- `src/AppProject.Core.API/appsettings.json`: `ConnectionStrings`, `Auth0`, `SystemAdminUser`, `Cors`, `AllowedHosts`, `SendEmail` and `AI`
+- `src/AppProject.Web/wwwroot/appsettings.json`: `Auth0` and `Api:BaseUrl`
+
+### Running
+
+```bash
+cd src
+dotnet build AppProject.slnx
+dotnet run --project AppProject.Core.API   # API (applies migrations on startup)
+dotnet run --project AppProject.Web        # Blazor WebAssembly frontend
+dotnet test AppProject.Core.Tests.General  # Automated tests
+```
+
+In development, Swagger is available at `/swagger` and the Hangfire dashboard at `/hangfire`.
+
 ## 🚧 Status
 
-🟡 In development  
-✔ Base architecture completed  
-🔄 Domain modules under construction
+✅ Template completed
+✅ Inventory module completed
+
+## 🙏 Credits
+
+Built while taking the course **Arquitetura .NET: Crie Sistemas com Backend e Frontend em C#** (Udemy), based on the instructor's repository: [Develop4Us-Company/dotnet-sample-inventory](https://github.com/Develop4Us-Company/dotnet-sample-inventory), licensed under Apache 2.0. What this version adds: support for 15 languages.
 
 ---
 
