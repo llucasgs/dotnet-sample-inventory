@@ -15,4 +15,7 @@ public enum ExceptionCode
     General_City_Neighborhood_DuplicateName,
     Inventory_Product_DuplicateName,
     Inventory_Product_DuplicateCode,
+    Inventory_StockMovement_InvalidQuantity,
+    Inventory_StockMovement_ProductNotFound,
+    Inventory_StockMovement_InsufficientStock,
 }
